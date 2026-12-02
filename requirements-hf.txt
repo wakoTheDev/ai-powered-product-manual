@@ -1,0 +1,6 @@
+# Backend for the merged Hugging Face model folder. For an NVIDIA GPU install a CUDA build of torch first (https://pytorch.org).
+torch
+transformers>=4.50
+sentencepiece
+protobuf
+accelerate

@@ -1,0 +1,9 @@
+.env
+models/*
+!models/README.md
+data/*
+!data/.gitkeep
+__pycache__/
+.venv/
+tests/_data/
+.env.example

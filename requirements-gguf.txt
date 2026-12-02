@@ -1,0 +1,4 @@
+# CPU-friendly backend (recommended). The extra index provides ready-made Windows/Linux wheels,
+# so no C++ compiler is needed. Use Python 3.10 - 3.12.
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python>=0.3.8

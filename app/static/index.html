@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Water Products Assistant</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A7%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar" aria-label="Conversations">
+    <div class="side-head">
+      <div class="brand"><span class="logo">💧</span><span>Product Assistant</span></div>
+      <button id="newChat" class="btn primary" title="New chat (Ctrl+K)">＋ New chat</button>
+    </div>
+    <nav id="convList" class="conv-list"></nav>
+    <div class="side-foot">
+      <button id="queueBtn" class="btn ghost" title="Review feedback and conversations" hidden>📋 Review queue</button>
+      <button id="reviewBtn" class="btn ghost" title="Sign in as a reviewer" hidden>🔒 Reviewer</button>
+      <button id="themeBtn" class="btn ghost" title="Toggle theme">🌓 Theme</button>
+      <button id="clearBtn" class="btn ghost" title="Delete all conversations">🗑 Clear all</button>
+    </div>
+  </aside>
+  <div id="scrim" hidden></div>
+
+  <main>
+    <header>
+      <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+      <div class="title">
+        <strong id="chatTitle">New chat</strong>
+        <span id="status" class="status"><i class="dot"></i><span id="statusText">connecting…</span></span>
+      </div>
+      <span id="modeBadge" class="badge" hidden>Reviewer mode</span>
+    </header>
+
+    <div id="banner" hidden></div>
+
+    <section id="messages" aria-live="polite">
+      <div id="empty">
+        <div class="hero">💧</div>
+        <h1>How can I help?</h1>
+        <p>Ask about pumps, generators, irrigation, solar, pool equipment, water treatment and controllers.<br>
+           Engineers can check specifications; customers can check a product before buying.</p>
+        <div id="chips" class="chips"></div>
+      </div>
+    </section>
+
+    <footer>
+      <form id="composer" autocomplete="off">
+        <textarea id="input" rows="1" maxlength="8000" placeholder="Ask about a product…  (Enter to send, Shift+Enter for a new line)" aria-label="Message"></textarea>
+        <button id="sendBtn" class="send" type="submit" aria-label="Send">➤</button>
+        <button id="stopBtn" class="send stop" type="button" aria-label="Stop" hidden>■</button>
+      </form>
+      <p class="fine">AI answers can be wrong. Check critical specifications against the catalogue or with the sales team before you act on them.</p>
+    </footer>
+  </main>
+</div>
+
+<dialog id="reviewerDlg">
+  <form method="dialog" id="reviewerForm">
+    <h2>Reviewer sign-in</h2>
+    <p>Reviewers can write the expected answer when they mark a reply as wrong, and can approve data for training. Enter the reviewer code.</p>
+    <input id="rtokenInput" type="password" autocomplete="off" placeholder="Reviewer code" required>
+    <p id="rloginErr" class="err" hidden>That code was not accepted.</p>
+    <div class="dlg-btns"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Sign in</button></div>
+  </form>
+</dialog>
+
+<section id="queue" hidden aria-label="Review queue">
+  <div class="q-head">
+    <strong>Review queue</strong>
+    <div class="q-tabs" id="qTabs"></div>
+    <button id="qExit" class="btn ghost">Exit reviewer mode</button>
+    <button id="qClose" class="btn">Close</button>
+  </div>
+  <p class="q-note">Nothing here is used for training until a reviewer approves it or writes the correct answer. Public users can only mark an answer as unsatisfied.</p>
+  <div id="qList" class="q-list"></div>
+</section>
+
+<dialog id="loginDlg">
+  <form method="dialog" id="loginForm">
+    <h2>Access code</h2>
+    <p>Enter the access code to use the assistant.</p>
+    <input id="tokenInput" type="password" autocomplete="current-password" placeholder="Access code" required>
+    <p id="loginErr" class="err" hidden>That code was not accepted.</p>
+    <button class="btn primary" value="ok">Continue</button>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

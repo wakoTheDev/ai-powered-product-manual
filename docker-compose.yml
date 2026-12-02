@@ -1,0 +1,30 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        BACKEND: ${BACKEND_BUILD:-gguf}      # gguf | transformers
+    env_file: .env
+    environment:
+      MODEL_DIR: /srv/models/current
+    volumes:
+      - ./models:/srv/models                  # the model lives here (survives rebuilds, swapped by updates)
+      - ./data:/srv/data                      # feedback.jsonl (and chats.jsonl if enabled)
+    ports:
+      - "${PORT:-8000}:8000"
+    restart: unless-stopped
+
+  # Optional automatic HTTPS for a public domain:   DOMAIN=assistant.example.com docker compose --profile https up -d
+  caddy:
+    image: caddy:2
+    profiles: ["https"]
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    restart: unless-stopped
+volumes:
+  caddy_data:
